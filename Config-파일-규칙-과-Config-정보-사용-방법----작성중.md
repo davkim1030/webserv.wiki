@@ -12,7 +12,22 @@
 - 모든 정보를 묶고 있는 인스턴스 형 객체
 - 사용하려는 스코프 내부에서 Serverconfig::getInstance() 의 형식으로 호출 가능
 
-###  내부의 Server 정보를 얻어오는 방법
+###  Server 멤버변수에 접근해 값을 가져오는 방법
 - std::vector<Server> server = Serverconfig::getInstance()->getServers()
-- server에 종속되는 변수 확인 방법
-  - ㅇㄴ
+```
+  std::vector<Server>::iterator it;
+  it = server.begin();
+  std::string = it->getOption(key);
+```
+- 해당하는 key가 있는지 없는지 체크하는 방법
+```
+if (it->getOption(key).empty())
+  std::cout << "option is not exist" << std::endl;
+```
+
+### Location 멤버변수에 접근해 값을 가져오는 방법
+- option 값을 가져오는 방법은 Server의 option을 가져올 때와 동일 Server->getLocations() 함수를 이용하면 됨
+- path 값을 가져올 때
+```
+std::string path = it->getPath();
+```
